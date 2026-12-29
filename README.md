@@ -9,7 +9,8 @@ Free guided workouts you can do anywhere, plus a simple strength log. No sign up
 ## What is inside
 
 * Guided workouts for full body, legs, upper body, core, cardio and stretching, with an animated coach, voice, warm ups and three levels
-* A lifting log with three plans, last time's numbers, suggested weights, a rest timer and best lifts
+* A lifting log with three plans, last time's numbers, suggested weights, a plate calculator with warm up sets, lift swaps, a rest timer and best lifts
+* Pick what you are training for and get a daily suggestion
 * A weekly goal shown as a barbell: every workout loads a pair of plates
 * Your own workouts, a calendar, backups, and it works without internet
 

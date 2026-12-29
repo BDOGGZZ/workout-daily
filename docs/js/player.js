@@ -13,7 +13,7 @@ for (const k in I) I[k] = I[k].replace(/\.(\d)00/g, ".$1");
 /* turn a workout into a list of timed steps */
 window.steps = (w, lv = set().level) => { const [, on, off] = LEVELS[lv], out = [];
   if (w.k === "stretch") { for (let r = 0; r < w.r; r++) for (const id of w.m) for (let s = 0; s < (MOVES[id].both ? 2 : 1); s++) out.push({ t: "rest", s: s ? 5 : 8, id, side: s }, { t: "work", s: id === "s_rest" ? 60 : 35, id, side: s }); return out }
-  if (set().warm) WARM.forEach((id, i) => out.push({ t: "rest", s: i ? 6 : 10, id, warm: 1 }, { t: "work", s: 25, id, warm: 1 }));
+  if (set().warm && w.id !== "pregame") WARM.forEach((id, i) => out.push({ t: "rest", s: i ? 6 : 10, id, warm: 1 }, { t: "work", s: 25, id, warm: 1 }));
   for (let r = 1; r <= w.r; r++) w.m.forEach((id, i) => out.push({ t: "rest", s: out.length ? (i ? off : Math.max(off, 30)) : 10, id, r }, { t: "work", s: on, id, r })); return out };
 window.minutes = w => Math.max(1, Math.round(steps(w).reduce((a, s) => a + s.s, 0) / 60));
 const wl = { async on() { N?.awake(true); try { P.wl = await navigator.wakeLock?.request("screen") } catch (e) {} }, off(p) { N?.awake(false); p?.wl?.release?.().catch(() => {}) } };

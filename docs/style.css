@@ -54,3 +54,4 @@ dialog{border:0;padding:0;width:100%;max-width:600px;max-height:90vh;max-height:
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 [data-a=fin]{margin:16px 0 84px}
 .feat small{color:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr}.exf{flex-wrap:wrap;column-gap:20px;row-gap:0}.stb{width:58px;height:58px;border-radius:14px;background:var(--sunk);font-size:30px;font-weight:700;text-align:center;flex:none}.set .big{font-size:32px;font-weight:800;font-stretch:118%;text-align:center}
