@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="remind">{&quot;at&quot;:&quot;16:00&quot;,&quot;days&quot;:&quot;0101010&quot;,&quot;title&quot;:&quot;Time to train&quot;,&quot;text&quot;:&quot;Your workout is ready. Even ten minutes counts.&quot;}</string>
+</map>
