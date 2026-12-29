@@ -8,6 +8,7 @@ tap() { has "$1"; b=$(tr '>' '\n' < $O/last.xml | grep -m1 "$1" | grep -oE 'boun
 shot() { adb exec-out screencap -p > $O/$1.png; }
 # the emulator's own launcher sometimes stops responding and its pop up covers the app; our own hangs are still caught below
 adb shell settings put global hide_error_dialogs 1
+sleep 15; for i in 1 2 3; do has "responding" || break; say "NOTE closed a launcher pop up"; tap 'text="Close app"'; sleep 4; done
 adb install -r /tmp/workout-daily.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; adb root >/dev/null 2>&1; sleep 4; adb wait-for-device
 adb shell am start -W -n $P/.Main | tee $O/start.txt; sleep 7; shot 1-welcome; want welcome "How many days a week"
 tap 'text="Start"'; sleep 2; shot 2-train; want train "All workouts"; adb shell input swipe 500 600 500 500 100; tap "Starter"; sleep 2; shot 3-workout; tap 'text="Start"'; sleep 4; shot 4-ready; adb shell input tap 540 2206; sleep 2; want get-ready "Get ready"; adb shell input tap 540 2206; sleep 9; shot 5-work; adb shell input tap 540 2206; sleep 2; want work "Make it easier"
