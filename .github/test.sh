@@ -8,7 +8,7 @@ tap() { has "$1"; b=$(tr '>' '\n' < $O/last.xml | grep -m1 "$1" | grep -oE 'boun
 shot() { adb exec-out screencap -p > $O/$1.png; }
 adb install -r /tmp/workout-daily.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; adb root >/dev/null 2>&1; sleep 4; adb wait-for-device
 adb shell am start -W -n $P/.Main | tee $O/start.txt; sleep 7; shot 1-welcome; want welcome "How many days a week"
-tap 'text="Start"'; sleep 2; shot 2-train; want train "All workouts"; tap "Starter"; sleep 2; shot 3-workout; tap 'text="Start"'; sleep 4; shot 4-ready; want get-ready "Get ready"; sleep 9; shot 5-work; want work "Make it easier"
+tap 'text="Start"'; sleep 2; shot 2-train; want train "All workouts"; tap "Starter"; sleep 2; shot 3-workout; tap 'text="Start"'; sleep 4; shot 4-ready; adb shell input tap 540 2206; sleep 2; want get-ready "Get ready"; adb shell input tap 540 2206; sleep 9; shot 5-work; adb shell input tap 540 2206; sleep 2; want work "Make it easier"
 adb shell dumpsys window | grep -q "KEEP_SCREEN_ON" && say "PASS screen-stays-on" || say "NOTE keep screen flag not seen"
 adb shell input keyevent BACK; sleep 2; want back-asks "Leave this workout"; tap 'text="Leave"'; sleep 2; tap 'text="Lift"'; sleep 2; shot 6-lift; want lift "Day A"; tap "Start Day A"; sleep 2; shot 7-session; want session "Finish session"; adb shell am force-stop $P; adb shell am start -W -n $P/.Main; sleep 5; want session-kept "Finish session"
 tap 'text="Setup"'; sleep 2; shot 8-setup; tap "Reminders"; sleep 2; adb shell cat /data/data/$P/shared_prefs/app.xml > $O/prefs.txt; grep -q "Time to train" $O/prefs.txt && say "PASS reminder-saved" || { say "FAIL reminder-saved"; fail=1; }

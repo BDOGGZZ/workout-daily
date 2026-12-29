@@ -27,7 +27,7 @@ function train() { const p = pick(), d = Store.days(0), g = set().goal, l = cat 
   <button class="feat" data-w="${p.id}" style="--c:${c.c};--ink:${c.ink}"><div class="fg" id="hf"></div><div><span>Today's pick</span><b>${p.n}</b><small>${c.n}, ${minutes(p)} min</small></div></button>
   <h2 class="sec">All workouts</h2><div class="chips" role="group" aria-label="Filter">${[["all", "All"], ...Object.entries(CATS).filter(([k]) => k !== "lift").map(([k, c]) => [k, c.n])].map(([k, n]) => `<button data-cat="${k}" aria-pressed="${k === cat}">${k === "all" ? "" : `<i style="background:${CATS[k].c}"></i>`}${n}</button>`).join("")}</div>
   <ul class="wl">${l.map(row).join("")}</ul><h2 class="sec">My workouts</h2>${D().mine.length ? `<ul class="wl">${D().mine.map(m => row(mineW(m))).join("")}</ul>` : ""}<button class="add" data-a="new">${I.plus}<span><b>Make your own</b>Pick moves and rounds</span></button>`;
-  hero = new Figure($("#hf"), MOVES[p.m[0]].frames[0][0]); hero.play(MOVES[p.m[0]]) }
+  hero = new Figure($("#hf"), MOVES[p.m[0]].frames[0][0]); hero.lite = 1; hero.play(MOVES[p.m[0]]) }
 const row = w => { const c = CATS[w.k], n = D().log.filter(e => e.w === w.id).length; return `<li><button data-w="${w.id}"><span class="pt" style="--c:${c.c}"><i></i></span><span class="tx"><b>${E(w.n)}</b><small>${minutes(w)} min, ${many(w.m.length, "move")}${n ? `, done ${n === 1 ? "once" : n + " times"}` : ""}</small></span><div class="fg" data-f="${w.m[0]}"></div></button></li>` };
 
 function liftTab() { const d = D().draft; if (d) return session(d); const p = PLANS.find(p => p.id === set().plan), last = D().log.filter(e => e.p?.startsWith(p.id)).pop(), nx = last ? (+last.p.split("_")[1] + 1) % p.days.length : 0;
